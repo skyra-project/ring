@@ -47,7 +47,7 @@ const enum Character {
 export class UserCommand extends Command {
 	public override chatInputRun(interaction: Command.ChatInputInteraction, options: Options) {
 		const t = getSupportedLanguageT(interaction);
-		const lines = t(`commands/history:information${options.character}`, { returnObjects: true }) as string[];
+		const lines = t(`commands/history:information${options.character}`, { returnObjects: true });
 		const embed = new EmbedBuilder()
 			.setTitle(options.character)
 			.setColor(Colors[options.character])
