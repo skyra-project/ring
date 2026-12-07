@@ -1,4 +1,4 @@
-import { container } from '@sapphire/pieces';
+import { container } from '@skyra/http-framework';
 
 container.server.route({
 	url: '/',

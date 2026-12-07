@@ -1,6 +1,6 @@
 import { EmbedBuilder } from '@discordjs/builders';
 import { Command, RegisterCommand } from '@skyra/http-framework';
-import { resolveKey, type TypedT } from '@skyra/http-framework-i18n';
+import { getSupportedLanguageT } from '@skyra/http-framework-i18n';
 
 const enum Character {
 	Nova = 'Nova',
@@ -46,7 +46,8 @@ const enum Character {
 )
 export class UserCommand extends Command {
 	public override chatInputRun(interaction: Command.ChatInputInteraction, options: Options) {
-		const lines = resolveKey(interaction, `commands/history:information${options.character}` as TypedT<string[]>);
+		const t = getSupportedLanguageT(interaction);
+		const lines = t(`commands/history:information${options.character}`, { returnObjects: true }) as string[];
 		const embed = new EmbedBuilder()
 			.setTitle(options.character)
 			.setColor(Colors[options.character])

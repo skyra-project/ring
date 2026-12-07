@@ -1,4 +1,4 @@
-import { SlashCommandIntegerOption, SlashCommandStringOption } from '@discordjs/builders';
+import type { SlashCommandIntegerOption, SlashCommandStringOption } from '@discordjs/builders';
 import { codeBlock, isNullish } from '@sapphire/utilities';
 import { envParseArray } from '@skyra/env-utilities';
 import { Command, RegisterCommand, RegisterSubcommand } from '@skyra/http-framework';
@@ -110,17 +110,13 @@ interface SetOptions extends Options {
 	'maximum-tag-count'?: number;
 }
 
-function getGuildOption() {
-	return new SlashCommandStringOption()
-		.setName('guild')
-		.setDescription('The ID of the guild to manage')
-		.setMinLength(17)
-		.setMaxLength(19)
-		.setRequired(true);
+function getGuildOption(option: SlashCommandStringOption) {
+	return option.setName('guild').setDescription('The ID of the guild to manage').setMinLength(17).setMaxLength(19).setRequired(true);
 }
 
 function getIntegerOption(min: number, max: number, name: string, description: string) {
-	return new SlashCommandIntegerOption().setName(name).setDescription(`${description} (${min}-${max})`).setMinValue(min).setMaxValue(max);
+	return (option: SlashCommandIntegerOption) =>
+		option.setName(name).setDescription(`${description} (${min}-${max})`).setMinValue(min).setMaxValue(max);
 }
 
 function formatRange(value: number, min: number, max: number) {
