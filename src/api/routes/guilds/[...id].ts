@@ -1,5 +1,5 @@
-import { container } from '@sapphire/pieces';
 import { isNullish, isNullishOrEmpty } from '@sapphire/utilities';
+import { container } from '@skyra/http-framework';
 
 container.server.route({
 	url: '/guilds/:id',
