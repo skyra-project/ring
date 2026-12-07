@@ -21,7 +21,8 @@
 		"start": "node --enable-source-maps dist/main.js",
 		"test": "eslint --ext ts src",
 		"lint": "eslint --fix --ext ts src",
-		"format": "prettier --write --log-level=warn \"src/**/*.{js,ts,json}\"",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
 		"update": "yarn upgrade-interactive"
 	},
 	"dependencies": {
@@ -56,6 +57,7 @@
 		"eslint-config-prettier": "^10.1.2",
 		"eslint-plugin-prettier": "^5.2.6",
 		"lint-staged": "^16.0.0",
+		"oxfmt": "^0.81.0",
 		"prettier": "^3.5.3",
 		"prisma": "^6.6.0",
 		"typescript": "~5.4.5"
@@ -78,7 +80,6 @@
 	},
 	"config": {
 		"commitizen": {
-			"*": "prettier --ignore-unknown --write",
 			"path": "./node_modules/cz-conventional-changelog"
 		}
 	},

@@ -24,6 +24,8 @@ jobs:
         run: yarn --immutable
       - name: Run ESLint
         run: yarn lint --fix=false
+      - name: Check formatting
+        run: yarn format:check
 
   Building:
     name: Building NodeJS
