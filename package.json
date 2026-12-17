@@ -13,7 +13,7 @@
 	},
 	"scripts": {
 		"build": "tsc -b src",
-		"build:types": "node node_modules/@skyra/i18next-type-generator/dist/cli.mjs src/locales/en-US src/lib/types/i18next.d.ts --format oxfmt",
+		"build:types": "node node_modules/@skyra/i18next-type-generator/dist/cli.mjs --format oxfmt --quiet src/locales/en-US src/lib/types/i18next.d.ts",
 		"typecheck": "yarn build:types --check && tsc -p src --noEmit",
 		"dev": "yarn build && yarn start",
 		"watch": "tsc -b src -w",
